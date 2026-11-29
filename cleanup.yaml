@@ -1,0 +1,17 @@
+name: cleanup
+
+on:
+  worrkflow_call:
+    inputs:
+      DIR:
+        description: " directory name to cleanup"
+        type: string
+        required: true
+job:
+  clean_dir:
+    run-on: ubuntu-latest
+
+    steps:
+      - name: Cleanup
+        if: always()
+        run: rm -f ${{ inputs.DIR }}
