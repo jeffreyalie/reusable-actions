@@ -1,14 +1,28 @@
-name: connect to Openbao
-description: connect to Openbao
+name: Connect to OpenBao
+description: Authenticate with OpenBao using AppRole
 
 runs:
   using: composite
   steps:
-    - shell: bash
+    - name: Login to OpenBao
+      shell: bash
       run: |
-        T=$(curl -fsSk -X POST "${VAULT_ADDR}/v1/auth/approle/login" \
-            -d "{\"role_id\":\"${VAULT_ROLE_ID}\",\"secret_id\":\"${VAULT_SECRET_ID}\"}" \
-            | jq -r '.auth.client_token')
-        [ -n "$T" ] && [ "$T" != "null" ] || { echo "OpenBao login failed"; exit 1; }
+        set -euo pipefail
+
+        RESPONSE=$(curl -fsSk -X POST \
+          "${VAULT_ADDR}/v1/auth/approle/login" \
+          -H "Content-Type: application/json" \
+          -d "$(jq -n \
+            --arg role_id "$VAULT_ROLE_ID" \
+            --arg secret_id "$VAULT_SECRET_ID" \
+            '{role_id: $role_id, secret_id: $secret_id}')")
+
+        T=$(echo "$RESPONSE" | jq -r '.auth.client_token // empty')
+
+        [ -n "$T" ] || {
+          echo "OpenBao login failed"
+          exit 1
+        }
+
         echo "::add-mask::$T"
         echo "VAULT_TOKEN=$T" >> "$GITHUB_ENV"
