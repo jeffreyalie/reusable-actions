@@ -3,7 +3,9 @@ name: Used by container to pull image from harbor via deployment.yaml # Job: lev
 inputs:
   IMAGEPULLSECRETS:
     description: must match deployment imagePULLsecrets
-    reguires: true
+    reguired: true
+  NAMESPACE:
+    required: true
 
 runs: # Job ID level
   using: composite # run-on: ubunti latest level
@@ -21,7 +23,7 @@ runs: # Job ID level
         echo "::add-mask::$HARBOR_USERNAME"
         echo "::add-mask::$HARBOR_PASSWORD"
 
-        for NS in live staging; do
+        for NS in ${{ inputs.NAMESPACE }}; do
           kubectl create secret docker-registry ${{ inputs.IMAGEPULLSECRET }} \
             --docker-server="${{ env.HARBOR_ADDRESS }}" \
             --docker-username="$HARBOR_USERNAME" \
