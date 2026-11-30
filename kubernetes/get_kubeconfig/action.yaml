@@ -1,7 +1,7 @@
 name: get kubeconfig
 
-runs:
-  using: composite
+runs: # Job ID level
+  using: composite # run-on: ubunti latest level
   steps:
     - name: Fetch kubeconfig
       shell: bash

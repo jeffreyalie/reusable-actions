@@ -1,8 +1,8 @@
 name: Connect to OpenBao
 description: Authenticate with OpenBao using AppRole
 
-runs:
-  using: composite
+runs: # Job ID level
+  using: composite # run-on: ubunti latest level
   steps:
     - name: Login to OpenBao
       shell: bash
