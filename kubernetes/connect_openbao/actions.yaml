@@ -1,0 +1,14 @@
+name: connect to Openbao
+description: connect to Openbao
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        T=$(curl -fsSk -X POST "${VAULT_ADDR}/v1/auth/approle/login" \
+            -d "{\"role_id\":\"${VAULT_ROLE_ID}\",\"secret_id\":\"${VAULT_SECRET_ID}\"}" \
+            | jq -r '.auth.client_token')
+        [ -n "$T" ] && [ "$T" != "null" ] || { echo "OpenBao login failed"; exit 1; }
+        echo "::add-mask::$T"
+        echo "VAULT_TOKEN=$T" >> "$GITHUB_ENV"
