@@ -1,0 +1,10 @@
+Name: Cleane kubeconfig file
+
+runs: # Job ID level
+  using: composite # run-on: ubunti latest level
+  steps:
+    - name: Cleanup
+      shell: bash
+      run: |
+        rm -f ~/.kube/config
+        echo " ~./kube/config removed successfully"
