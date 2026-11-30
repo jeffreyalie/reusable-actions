@@ -2,6 +2,10 @@ name: get kubeconfig
 
 runs: # Job ID level
   using: composite # run-on: ubunti latest level
+  env:
+  VAULT_ADDR: ${{ secrets.VAULT_ADDR }}
+  VAULT_ROLE_ID: ${{ secrets.VAULT_ROLE_ID }}
+  VAULT_SECRET_ID: ${{ secrets.VAULT_SECRET_ID }}
   steps:
     - name: Fetch kubeconfig
       shell: bash
