@@ -26,6 +26,7 @@ runs: # Job ID level
         done
         echo "::add-mask::$HARBOR_USERNAME"
         echo "::add-mask::$HARBOR_PASSWORD"
+        echo "Using Harbor: $HARBOR_ADDRESS"
 
         for NS in ${{ inputs.NAMESPACE }}; do
           kubectl create secret docker-registry ${{ inputs.IMAGEPULLSECRETS }} \
