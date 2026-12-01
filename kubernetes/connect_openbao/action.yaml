@@ -11,6 +11,10 @@ inputs:
   VAULT_SECRET_ID:
     description: "The OpenBao AppRole secret_id"
     required: true
+env:
+  VAULT_ADDR: ${{ inputs.VAULT_ADDR }}
+  VAULT_ROLE_ID: ${{ inputs.VAULT_ROLE_ID }}
+  VAULT_SECRET_ID: ${{ inputs.VAULT_SECRET_ID }}
 
 runs:     # Job ID level
   using: composite    # run-on: ubunti latest level
