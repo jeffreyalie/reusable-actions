@@ -1,6 +1,17 @@
 name: Connect to OpenBao
 description: Authenticate with OpenBao using AppRole
 
+inputs:
+  VAULT_ADDR:
+    description: "The OpenBao Vault address"
+    required: true
+  VAULT_ROLE_ID:
+    description: "The OpenBao AppRole role_id"
+    required: true
+  VAULT_SECRET_ID:
+    description: "The OpenBao AppRole secret_id"
+    required: true
+
 runs:     # Job ID level
   using: composite    # run-on: ubunti latest level
   steps:

@@ -6,12 +6,25 @@ inputs:
     reguired: true
   NAMESPACE:
     required: true
+  HARBOR_ADDRESS:
+    description: "The harbor address"
+    required: true
+  VAULT_ADDR:
+    description: "The OpenBao Vault address"
+    required: true
+  VAULT_TOKEN:
+    description: "The OpenBao Vault token"
+    required: true
 
-runs:     # Job ID level
-  using: composite    # run-on: ubunti latest level
   env:
     IMGEPULLSECRETS: ${{ inputs.IMAGEPULLSECRETS }}
     NAMESPACE: ${{ inputs.NAMESPACE }}
+    VAULT_ADDR: ${{ inputs.VAULT_ADDR }}
+    VAULT_TOKEN: ${{ inputs.VAULT_TOKEN }}
+    HARBOR_ADDRESS: ${{ inputs.HARBOR_ADDRESS }}
+
+runs:     # Job ID level
+  using: composite    # run-on: ubunti latest level
   steps:
     - name: Create harbor-pull secret in namespaces
       shell: bash
@@ -28,7 +41,7 @@ runs:     # Job ID level
 
           for NS in "$NAMESPACE"; do
             kubectl create secret docker-registry "$IMAGEPULLSECRETS" \
-              --docker-server="${{ env.HARBOR_ADDRESS }}" \
+              --docker-server="$HARBOR_ADDRESS" \
               --docker-username="$HARBOR_USERNAME" \
               --docker-password="$HARBOR_PASSWORD" \
               -n "$NS" --dry-run=client -o yaml | kubectl apply -f -

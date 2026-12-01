@@ -1,5 +1,17 @@
 name: get kubeconfig
 
+inputs:
+  VAULT_ADDR:
+    description: "The OpenBao Vault address"
+    required: true
+  VAULT_TOKEN:
+    description: "The OpenBao Vault token"
+    required: true
+
+env:
+  VAULT_ADDR: ${{ inputs.VAULT_ADDR }}
+  VAULT_TOKEN: ${{ inputs.VAULT_TOKEN }}
+
 runs:   # Job ID level
   using: composite    # run-on: ubunti latest level
   steps:
