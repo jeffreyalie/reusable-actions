@@ -5,6 +5,8 @@ inputs:
     description: must match deployment imagePULLsecrets
     reguired: true
   NAMESPACE:
+    description: "The namespace to create the secret in"
+    type: string
     required: true
   HARBOR_ADDRESS:
     description: "The harbor address"
