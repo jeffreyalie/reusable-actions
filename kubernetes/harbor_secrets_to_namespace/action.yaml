@@ -30,6 +30,14 @@ runs:     # Job ID level
   steps:
     - name: Create harbor-pull secret in namespaces
       shell: bash
+
+      env:
+        IMGEPULLSECRETS: ${{ inputs.IMAGEPULLSECRETS }}
+        NAMESPACE: ${{ inputs.NAMESPACE }}
+        VAULT_ADDR: ${{ inputs.VAULT_ADDR }}
+        VAULT_TOKEN: ${{ inputs.VAULT_TOKEN }}
+        HARBOR_ADDRESS: ${{ inputs.HARBOR_ADDRESS }}
+
       run: |
           HARBOR_SECRET=$(curl -fsSk -H "X-Vault-Token: ${VAULT_TOKEN}" \
             "${VAULT_ADDR}/v1/homelab/data/harbor")
