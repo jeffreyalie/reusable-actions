@@ -8,16 +8,15 @@ inputs:
     description: "The OpenBao Vault token"
     required: true
 
+  env:
+    VAULT_ADDR: ${{ inputs.VAULT_ADDR }}
+    VAULT_TOKEN: ${{ inputs.VAULT_TOKEN }}
+
 runs:   # Job ID level
   using: composite    # run-on: ubunti latest level
   steps:
     - name: Fetch kubeconfig
       shell: bash
-
-      env:
-        VAULT_ADDR: ${{ inputs.VAULT_ADDR }}
-        VAULT_TOKEN: ${{ inputs.VAULT_TOKEN }}
-
       run: |
         mkdir -p ~/.kube
         curl -fsSk -H "X-Vault-Token: ${VAULT_TOKEN}" \
