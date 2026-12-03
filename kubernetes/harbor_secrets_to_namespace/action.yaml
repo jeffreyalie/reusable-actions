@@ -14,16 +14,20 @@ inputs:
   VAULT_ADDR:
     description: "The OpenBao Vault address"
     required: true
-  VAULT_TOKEN:
-    description: "The OpenBao Vault token"
+  VAULT_ROLE_ID:
+    description: "The OpenBao AppRole role_id"
+    required: true
+  VAULT_SECRET_ID:
+    description: "The OpenBao AppRole secret_id"
     required: true
 
   env:
     IMGEPULLSECRETS: ${{ inputs.IMAGEPULLSECRETS }}
     NAMESPACE: ${{ inputs.NAMESPACE }}
-    VAULT_ADDR: ${{ inputs.VAULT_ADDR }}
-    VAULT_TOKEN: ${{ inputs.VAULT_TOKEN }}
     HARBOR_ADDRESS: ${{ inputs.HARBOR_ADDRESS }}
+    VAULT_ADDR: ${{ secrets.VAULT_ADDR }}
+    VAULT_ROLE_ID: ${{ secrets.VAULT_ROLE_ID }}
+    VAULT_SECRET_ID: ${{ secrets.VAULT_SECRET_ID }}
 
 runs:     # Job ID level
   using: composite    # run-on: ubunti latest level
