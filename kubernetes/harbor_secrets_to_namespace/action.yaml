@@ -25,9 +25,9 @@ inputs:
     IMGEPULLSECRETS: ${{ inputs.IMAGEPULLSECRETS }}
     NAMESPACE: ${{ inputs.NAMESPACE }}
     HARBOR_ADDRESS: ${{ inputs.HARBOR_ADDRESS }}
-    VAULT_ADDR: ${{ secrets.VAULT_ADDR }}
-    VAULT_ROLE_ID: ${{ secrets.VAULT_ROLE_ID }}
-    VAULT_SECRET_ID: ${{ secrets.VAULT_SECRET_ID }}
+    VAULT_ADDR: ${{ inputs.VAULT_ADDR }}
+    VAULT_ROLE_ID: ${{ inputs.VAULT_ROLE_ID }}
+    VAULT_SECRET_ID: ${{ inputs.VAULT_SECRET_ID }}
 
 runs:     # Job ID level
   using: composite    # run-on: ubunti latest level
